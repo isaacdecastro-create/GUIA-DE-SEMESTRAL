@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+
+
+        img{
+            width: 500px;
+            max-width: 100%;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        input{
+            width: 250px;
+            padding: 8px;
+        }
+
+        button{
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <img src="https://uvp.mx/uvpblog/wp-content/uploads/2020/02/ceneval-1024x505.png" alt="Imagen CENEVAL">
+
+    <h2>Registro de Usuario</h2>
+
+    <label for="ciudad">CIUDAD:</label><br>
+    <input type="text" id="ciudad"><br><br>
+
+    <label for="universidad">UNIVERSIDAD:</label><br>
+    <input type="text" id="universidad"><br><br>
+
+    <label for="carrera">CARRERA:</label><br>
+    <input type="text" id="carrera"><br><br>
+
+    <label for="nombreEstudiante">NOMBRE DEL ESTUDIANTE:</label><br>
+    <input type="text" id="nombreEstudiante"><br><br>
+
+    <label for="semestre">SEMESTRE:</label><br>
+    <input type="text" id="semestre"><br><br>
+
+    <label for="edad">EDAD:</label><br>
+    <input type="number" id="edad"><br><br>
+
+    <button onclick="enviar()">Guardar</button>
+
+    <p id="mensaje"></p>
+
+    <script>
+
+        function limpiarCampos() {
+            document.getElementById("ciudad").value = "";
+            document.getElementById("universidad").value = "";
+            document.getElementById("carrera").value = "";
+            document.getElementById("nombreEstudiante").value = "";
+            document.getElementById("semestre").value = "";
+            document.getElementById("edad").value = "";
+        }
+
+        function enviar() {
+
+            const ciudad = document.getElementById("ciudad").value.trim();
+            const universidad = document.getElementById("universidad").value.trim();
+            const carrera = document.getElementById("carrera").value.trim();
+            const nombreEstudiante = document.getElementById("nombreEstudiante").value.trim();
+            const semestre = document.getElementById("semestre").value.trim();
+            const edad = document.getElementById("edad").value.trim();
+
+            if (
+                ciudad === "" || universidad === "" || carrera === "" || 
+                nombreEstudiante === "" || semestre === "" || edad === ""
+            ) {
+                document.getElementById("mensaje").innerText =
+                    "Completa todos los campos";
+                return;
+            }
+
+            const datos = {
+                ciudad: ciudad,
+                universidad: universidad,
+                carrera: carrera,
+                nombreEstudiante: nombreEstudiante,
+                semestre: semestre,
+                edad: edad
+            };
+
+            fetch("https://script.google.com/macros/s/AKfycbySqgAd4dkv-JoRFnOTUZUUge5l6SBN3tRVXg3plyKNfFwK713ag7RqKkABpHUDmMuyrw/exec", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(datos)
+            })
+
+            .then(response => {
+                document.getElementById("mensaje").innerText =
+                    "Datos enviados correctamente";
+
+                limpiarCampos();
+            })
+
+            .catch(error => {
+                document.getElementById("mensaje").innerText =
+                    "Error al enviar los datos";
+                console.error(error);
+            });
+        }
+
+    </script>
+
+</body>
+</html>
